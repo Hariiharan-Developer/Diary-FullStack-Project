@@ -1,14 +1,27 @@
 const express = require('express')
 const colors = require('colors')
+const userRouter = require('./router/user.router')
+const {errorMiddleware,notFound} = require('./middleware/errorMiddleware')
+const connectDb = require('./config/db')
 const dotenv = require('dotenv').config()
 
 //Middleware :
+const port = process.env.PORT || 4242
 const app = express()
 app.use(express.json())
 app.use(express.urlencoded({extended:false}))
 
-const port = process.env.PORT || 4242
+//Database :
+connectDb()
 
+//API'S End Point :
+app.use('/api/user',userRouter)
+
+
+
+//Error middleware :
+app.use(notFound)
+app.use(errorMiddleware)
 app.listen(port,()=>{
-    console.log(`server listening on the port http://loclhost:${port}`.green)
+    console.log(`server listening on the port http://localhost:${port}`.green)
 })
