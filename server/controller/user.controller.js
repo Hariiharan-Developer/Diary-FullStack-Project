@@ -53,9 +53,7 @@ const loginUser =asyncHandler(async(req,res)=>{
         throw new Error('All fields are required')
     }
     const user = await User.findOne({email})
-    const token = genToken(user._id)
-    user.token = token
-    await user.save()
+  
     if(!user){
         throw new Error('user not found')
     }
@@ -63,6 +61,9 @@ const loginUser =asyncHandler(async(req,res)=>{
     if(!isPassword){
         throw new Error('invalid password')
     }
+    const token = genToken(user._id)
+    user.token = token
+    await user.save()
     res.status(200).json({success:true,message:'user loged-in',data:{
         id:user._id,
         name:user.name,

@@ -3,6 +3,7 @@ const colors = require('colors')
 const userRouter = require('./router/user.router')
 const {errorMiddleware,notFound} = require('./middleware/errorMiddleware')
 const connectDb = require('./config/db')
+const diaryRouter = require('./router/trackDiary.router')
 const dotenv = require('dotenv').config()
 
 //Middleware :
@@ -16,6 +17,7 @@ connectDb()
 
 //API'S End Point :
 app.use('/api/user',userRouter)
+app.use('/api/diary',diaryRouter)
 
 
 
