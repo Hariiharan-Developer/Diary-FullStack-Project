@@ -5,10 +5,17 @@ const {errorMiddleware,notFound} = require('./middleware/errorMiddleware')
 const connectDb = require('./config/db')
 const diaryRouter = require('./router/trackDiary.router')
 const dotenv = require('dotenv').config()
+const app = express()
+const cors = require('cors')
+//cors policy :
+app.use(cors({
+    origin:'http://localhost:5173',
+    methods:['GET','POST','PUT','DELETE'],
+    credentials:true
+}))
 
 //Middleware :
 const port = process.env.PORT || 4242
-const app = express()
 app.use(express.json())
 app.use(express.urlencoded({extended:false}))
 
